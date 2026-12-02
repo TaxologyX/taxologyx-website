@@ -63,13 +63,11 @@ export async function onRequestPost({ request, env }) {
       });
     }
 
-    await env.DB.prepare(
-      `INSERT INTO consultations
-       (full_name, email, phone, state, service)
-       VALUES (?, ?, ?, ?, ?)`
-    )
-      .bind(name, email, phone, state, service)
-      .run();
+   await env.DB.prepare(
+  "INSERT INTO consultations (full_name, email, phone, state, service) VALUES (?, ?, ?, ?, ?)"
+)
+.bind(name, email, phone, state, service)
+.run();
 
     return new Response(
       "Thank you! Your consultation request has been received.",
