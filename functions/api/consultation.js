@@ -68,7 +68,28 @@ export async function onRequestPost({ request, env }) {
 )
 .bind(name, email, phone, state, service)
 .run();
+// Send consultation email notification
+    try {
+      const notification = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${env.RESEND_API_KEY}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          from: "TaxologyX <notifications@taxologyx.com>",
+          to: ["taxologyxworx@gmail.com"],
+          subject: "New TaxologyX Consultation Request",
+          text: "A new consultation request has been received. Please review your secure consultation database."
+        })
+      });
 
+      if (!notification.ok) {
+        console.error("Email notification failed:", notification.status);
+      }
+    } catch (emailError) {
+      console.error("Email notification unavailable.");
+    }
     return new Response(
       "Thank you! Your consultation request has been received.",
       { status: 200 }
